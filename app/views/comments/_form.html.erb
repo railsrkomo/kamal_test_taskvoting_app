@@ -1,37 +1,12 @@
-<%= form_with(model: comment) do |form| %>
-  <% if comment.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(comment.errors.count, "error") %> prohibited this comment from being saved:</h2>
+  <%= form_with(model: Comment.new) do |form| %>
+    <%= form.hidden_field :task_id, value: task.id %>
+    <%= form.hidden_field :uuid, value: cookies[:comment_uuid] %>
 
-      <ul>
-        <% comment.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
+    <%= form.label :user_name, "投稿者名（任意）" %><br>
+    <%= form.text_field :user_name %><br>
+
+    <%= form.label :content, "コメント内容" %><br>
+    <%= form.text_area :content %><br>
+
+    <%= form.submit "投稿" %>
   <% end %>
-
-  <div>
-    <%= form.label :content, style: "display: block" %>
-    <%= form.textarea :content %>
-  </div>
-
-  <div>
-    <%= form.label :user_name, style: "display: block" %>
-    <%= form.text_field :user_name %>
-  </div>
-
-  <div>
-    <%= form.label :uuid, style: "display: block" %>
-    <%= form.text_field :uuid %>
-  </div>
-
-  <div>
-    <%= form.label :task_id, style: "display: block" %>
-    <%= form.text_field :task_id %>
-  </div>
-
-  <div>
-    <%= form.submit %>
-  </div>
-<% end %>

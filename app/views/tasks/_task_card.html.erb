@@ -2,4 +2,16 @@
   <%= render "task", task: task %><br>
   <%= link_to '編集', edit_task_path(task) %>
   <%= button_to '削除', task_path(task), method: :delete, data: { turbo_confirm: "本当に削除しますか？" } %>
+
+  <hr>
+  <%= render "comments/index", task: task %>
+
+  <hr>
+  <h4>コメント投稿</h4>
+  <%= render "comments/form", task: task %>
+
+  <hr>
+  <%= render "votes/index", task: task %>
+  <h4>投票する</h4>
+  <%= render "votes/form", task: task %>
 </div>

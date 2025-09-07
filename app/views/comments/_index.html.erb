@@ -1,0 +1,6 @@
+  <h4>コメント一覧</h4>
+  <div id="<%= dom_id(task, :comments) %>">
+    <% task.comments.each do |comment| %>
+      <%= render comment %>
+    <% end %>
+  </div>

@@ -1,22 +1,6 @@
-<div id="<%= dom_id comment %>">
-  <p>
-    <strong>Content:</strong>
-    <%= comment.content %>
-  </p>
+  <%= comment.user_name.presence || "匿名さん" %>:
+  <%= comment.content %>
 
-  <p>
-    <strong>User name:</strong>
-    <%= comment.user_name %>
-  </p>
-
-  <p>
-    <strong>Uuid:</strong>
-    <%= comment.uuid %>
-  </p>
-
-  <p>
-    <strong>Task:</strong>
-    <%= comment.task_id %>
-  </p>
-
-</div>
+  <% if comment.uuid == cookies[:comment_uuid] %>
+    <%= button_to '削除', comment_path(comment), method: :delete, data: { turbo_confirm: "このコメントを削除しますか？" } %>
+  <% end %>

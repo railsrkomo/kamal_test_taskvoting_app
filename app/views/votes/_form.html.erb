@@ -1,37 +1,12 @@
-<%= form_with(model: vote) do |form| %>
-  <% if vote.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(vote.errors.count, "error") %> prohibited this vote from being saved:</h2>
+  <%= form_with(model: Vote.new, url: votes_path) do |form| %>
+    <%= form.hidden_field :task_id, value: task.id %>
+    <%= form.hidden_field :device_id, value: cookies[:device_id] %>
 
-      <ul>
-        <% vote.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
+    <%= form.label :user_name, "投稿者名（任意）" %><br>
+    <%= form.text_field :user_name %><br>
+
+    <%= form.label :value, "評価（1〜5）" %><br>
+    <%= form.number_field :value, in: 1..5, value: 1 %><br>
+
+    <%= form.submit "投票する" %>
   <% end %>
-
-  <div>
-    <%= form.label :value, style: "display: block" %>
-    <%= form.number_field :value %>
-  </div>
-
-  <div>
-    <%= form.label :user_name, style: "display: block" %>
-    <%= form.text_field :user_name %>
-  </div>
-
-  <div>
-    <%= form.label :device_id, style: "display: block" %>
-    <%= form.text_field :device_id %>
-  </div>
-
-  <div>
-    <%= form.label :task_id, style: "display: block" %>
-    <%= form.text_field :task_id %>
-  </div>
-
-  <div>
-    <%= form.submit %>
-  </div>
-<% end %>

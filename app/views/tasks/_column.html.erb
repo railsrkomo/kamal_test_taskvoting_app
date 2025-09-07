@@ -3,9 +3,10 @@
 
     <%= link_to '+ カードを追加', new_task_path(task: { column_id: column.id }) %>
 
-    <% if column.tasks.any? %>
+    <% active_tasks = column.tasks.where(archived: false).order(:position) %>
+    <% if active_tasks.exists? %>
       <ul>
-        <% column.tasks.order(:position).each do |task| %>
+        <% active_tasks.each do |task| %>
           <%= render "task", task: task %>
           <%= link_to '表示', task_path(task) %>
         <% end %>

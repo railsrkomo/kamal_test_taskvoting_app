@@ -1,0 +1,4 @@
+<p>
+  投票数: <%= task.votes.count %> 件　
+  平均: <%= task.votes.average(:value)&.round(1) || "—" %> 点
+</p>
