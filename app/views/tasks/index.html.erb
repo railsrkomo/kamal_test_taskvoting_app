@@ -1,0 +1,7 @@
+  <h1>タスク一覧（進捗カラムごと）</h1>
+
+  <div class="columns">
+    <% @columns.each do |column| %>
+      <%= render "column", column: column %>
+    <% end %>
+  </div>
