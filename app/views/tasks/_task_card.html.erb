@@ -4,7 +4,7 @@
     <%= turbo_frame_tag dom_id(task, :edit) do %>
       <%= link_to '編集', edit_task_path(task) %>
     <% end %>
-    <%= button_to '削除', task_path(task), method: :delete, data: { turbo_confirm: "本当に削除しますか？", turbo_frame: "_top" } %>
+    <%= button_to '削除', task_path(task), method: :delete, data: { turbo_confirm: "本当に削除しますか？"} %>
 
     <hr>
     <%= render "comments/index", task: task %>

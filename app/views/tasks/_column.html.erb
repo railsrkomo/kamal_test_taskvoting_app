@@ -1,19 +1,12 @@
   <div class="column-panel">
     <h2><%= column.name %></h2>
 
-    <%= turbo_frame_tag dom_id(column, :new_task) do %> 
-      <%= link_to '+ カードを追加', new_task_path(task: { column_id: column.id }) %>
-    <% end %>
+    <%= render "new_button", column: column %>
 
     <% active_tasks = column.tasks.where(archived: false).order(:position) %>
-    <% if active_tasks.exists? %>
-      <ul>
+      <ul id="<%= dom_id(column, :tasks) %>">
         <% active_tasks.each do |task| %>
-          <%= turbo_frame_tag dom_id(task, :show) do %>
-            <%= render "task", task: task %>
-            <%= link_to '表示', task_path(task) %>
-          <% end %> 
+          <%= render "task_row", task: task %>
         <% end %>
       </ul>
-    <% end %>
   </div>

@@ -22,6 +22,7 @@ class TasksController < ApplicationController
       if @task.save
         format.html { redirect_to @task, notice: "Task was successfully created." }
         format.json { render :show, status: :created, location: @task }
+        format.turbo_stream
       else
         format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @task.errors, status: :unprocessable_entity }
@@ -34,6 +35,7 @@ class TasksController < ApplicationController
       if @task.update(task_params)
         format.html { redirect_to @task, notice: "Task was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @task }
+        format.turbo_stream
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @task.errors, status: :unprocessable_entity }
@@ -46,9 +48,11 @@ class TasksController < ApplicationController
       if @task.comments.exists? || @task.votes.exists?
         @task.update(archived: true)
         format.html { redirect_to tasks_path, notice: "タスクをアーカイブしました。"}
+        format.turbo_stream
       else
         @task.destroy
         format.html { redirect_to tasks_path, notice: "タスクを削除しました。"}
+        format.turbo_stream
       end
     end
   end
