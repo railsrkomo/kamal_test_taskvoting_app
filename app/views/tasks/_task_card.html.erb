@@ -1,17 +1,21 @@
-<div id="<%= dom_id task %>"  class="task-card">
-  <%= render "task", task: task %><br>
-  <%= link_to '編集', edit_task_path(task) %>
-  <%= button_to '削除', task_path(task), method: :delete, data: { turbo_confirm: "本当に削除しますか？" } %>
+<%= turbo_frame_tag dom_id(task, :show) do %>
+  <div id="<%= dom_id task %>"  class="task-card">
+    <%= render "task", task: task %><br>
+    <%= turbo_frame_tag dom_id(task, :edit) do %>
+      <%= link_to '編集', edit_task_path(task) %>
+    <% end %>
+    <%= button_to '削除', task_path(task), method: :delete, data: { turbo_confirm: "本当に削除しますか？", turbo_frame: "_top" } %>
 
-  <hr>
-  <%= render "comments/index", task: task %>
+    <hr>
+    <%= render "comments/index", task: task %>
 
-  <hr>
-  <h4>コメント投稿</h4>
-  <%= render "comments/form", task: task %>
+    <hr>
+    <h4>コメント投稿</h4>
+    <%= render "comments/form", task: task %>
 
-  <hr>
-  <%= render "votes/index", task: task %>
-  <h4>投票する</h4>
-  <%= render "votes/form", task: task %>
-</div>
+    <hr>
+    <%= render "votes/index", task: task %>
+    <h4>投票する</h4>
+    <%= render "votes/form", task: task %>
+  </div>
+<% end %>
