@@ -1,0 +1,2 @@
+<%= turbo_stream.replace dom_id(@vote.task, :votes),
+      partial: "votes/index", locals: { task: @vote.task } %>

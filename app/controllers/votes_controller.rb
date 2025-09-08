@@ -2,14 +2,18 @@ class VotesController < ApplicationController
 
   def create
     existing_vote = Vote.find_by(task_id: vote_params[:task_id], device_id: vote_params[:device_id])
-    if existing_vote
-      redirect_to task_path(existing_vote.task), alert: "このタスクにはすでに投票済みです。"
-    else
-      @vote = Vote.new(vote_params)
-      if @vote.save
-        redirect_to task_path(@vote.task), notice: "投票が完了しました。"
+    respond_to do |format|
+      if existing_vote
+        format.html { redirect_to task_path(existing_vote.task), alert: "このタスクはすでに投票済みです。"}
+        format.turbo_stream { render "alert", locals: { vote: existing_vote } }
       else
-        redirect_to task_path(@vote.task), alert: "投票に失敗しました。"
+        @vote = Vote.new(vote_params)
+        if @vote.save
+          format.html { redirect_to task_path(@vote.task), notice: "投票が完了しました。"}
+          format.turbo_stream
+        else
+          format.html { redirect_to task_path(@vote.task), alert: "投票に失敗しました。"}
+        end
       end
     end
   end

@@ -16,6 +16,7 @@
     <hr>
     <%= render "votes/index", task: task %>
     <h4>投票する</h4>
+    <div id="<%= dom_id(task, :votes_alert) %>"></div>
     <%= render "votes/form", task: task %>
   </div>
 <% end %>

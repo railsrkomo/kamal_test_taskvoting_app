@@ -1,0 +1,2 @@
+<%= turbo_stream.append dom_id(@comment.task, :comments),
+      partial: "comments/comment", locals: { comment: @comment } %>
