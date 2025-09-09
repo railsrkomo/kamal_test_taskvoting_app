@@ -1,5 +1,5 @@
 class TasksController < ApplicationController
-  before_action :set_task, only: %i[ show edit update destroy  show_line ]
+  before_action :set_task, only: %i[ show edit update destroy show_line move_to_column]
 
   def index
     @columns = Column.includes(:tasks).order(:id)
@@ -54,6 +54,19 @@ class TasksController < ApplicationController
         format.html { redirect_to tasks_path, notice: "タスクを削除しました。"}
         format.turbo_stream { head :no_content }
       end
+    end
+  end
+
+  def move_to_column
+    column_id = params.dig(:task, :column_id) || params[:column_id]
+    column = Column.find(column_id)
+
+    next_pos = (Task.where(column_id: column.id).maximum(:position) || 0) + 1
+    @task.update!(column: column, position: next_pos)
+
+    respond_to do |format|
+      format.turbo_stream { head :no_content }
+      format.html { redirect_to tasks_path, notice: "カラムを移動しました。" }
     end
   end
 

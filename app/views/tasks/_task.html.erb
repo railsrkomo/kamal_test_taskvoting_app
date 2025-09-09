@@ -1,4 +1,9 @@
-  <li id="<%= dom_id task %>">
+  <li id="<%= dom_id task %>"
+    data-controller="task-drag"
+    data-task-drag-task-id-value="<%= task.id %>"
+    data-task-drag-column-id-value="<%= task.column_id %>"
+    data-action="dragstart->task-drag#start dragend->task-drag#end"
+    draggable="true">
     <strong><%= task.title %></strong> - <%= task.assignee %>（締切: <%= task.due_date %>）<br>
     内容: <%= task.description %>
   </li>

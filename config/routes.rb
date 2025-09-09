@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   resources :comments, only: [:create, :destroy, :show]
   resources :tasks do
     get :show_line, on: :member
+    patch :move_to_column, on: :member
   end
   resources :columns
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

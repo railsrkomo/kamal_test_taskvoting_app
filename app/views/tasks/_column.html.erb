@@ -1,4 +1,7 @@
-  <div class="column-panel">
+  <div class="column-panel"     
+      data-controller="column-drop"
+      data-column-drop-column-id-value="<%= column.id %>"
+      data-action="dragenter->column-drop#allowDrop dragover->column-drop#allowDrop drop->column-drop#handleDrop">
     <h2><%= column.name %></h2>
 
     <%= render "new_button", column: column %>

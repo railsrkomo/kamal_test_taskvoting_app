@@ -25,12 +25,29 @@ class Task < ApplicationRecord
   }
   # データ更新完了時のブロードキャスト設定
   after_update_commit -> {
-    broadcast_replace_to(
-      [self.column, :show_task],
-      target: dom_id(self, :show),
-      partial: "tasks/task_row",
-      locals: { task: self }
-    )
+    if saved_change_to_column_id?
+      old_id, _new_id = saved_change_to_column_id
+      if old_id
+        if (old_col = Column.find_by(id: old_id))
+          # 元のカラムのリストからこのタスク行を消す
+          broadcast_remove_to([old_col, :task], target: dom_id(self, :show))
+        end
+      end
+      # 新しいカラムのリスト末尾へ差し込む（既存の after_create と同じ断片を使う）
+      broadcast_append_to(
+        [self.column, :task],
+        target: dom_id(self.column, :tasks),
+        partial: "tasks/task_row",
+        locals: { task: self }
+      )
+    else
+      broadcast_replace_to(
+        [self.column, :show_task],
+        target: dom_id(self, :show),
+        partial: "tasks/task_row",
+        locals: { task: self }
+      )
+    end
   }
   # データ削除完了時のブロードキャスト設定
   after_destroy_commit -> {
