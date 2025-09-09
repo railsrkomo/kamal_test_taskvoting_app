@@ -10,7 +10,7 @@ class VotesController < ApplicationController
         @vote = Vote.new(vote_params)
         if @vote.save
           format.html { redirect_to task_path(@vote.task), notice: "投票が完了しました。"}
-          format.turbo_stream
+          format.turbo_stream { head :no_content }
         else
           format.html { redirect_to task_path(@vote.task), alert: "投票に失敗しました。"}
         end

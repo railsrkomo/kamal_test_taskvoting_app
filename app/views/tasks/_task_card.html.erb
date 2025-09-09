@@ -2,7 +2,8 @@
   <div id="<%= dom_id task %>"  class="task-card">
 
     <%= turbo_stream_from [task, :comment] %>
-    
+    <%= turbo_stream_from [task, :vote] %>   
+
     <%= render "task", task: task %><br>
     <%= turbo_frame_tag dom_id(task, :edit) do %>
       <%= link_to '編集', edit_task_path(task) %>
