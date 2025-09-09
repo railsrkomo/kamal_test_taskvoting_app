@@ -1,5 +1,9 @@
 class CommentsController < ApplicationController
-  before_action :set_comment, only: %i[ destroy ]
+  before_action :set_comment, only: %i[ destroy show ]
+
+  def show
+    render :show, layout: false
+  end
 
   def create
     @comment = Comment.new(comment_params)
@@ -7,7 +11,7 @@ class CommentsController < ApplicationController
     respond_to do |format|
       if @comment.save
         format.html { redirect_to task_path(@comment.task), notice: "コメント投稿しました" }
-        format.turbo_stream
+        format.turbo_stream { head :no_content }
       else
         format.html { redirect_to task_path(@comment.task), alert: "コメント投稿に失敗しました。"}
       end
@@ -19,7 +23,7 @@ class CommentsController < ApplicationController
       if @comment.uuid.present? && @comment.uuid == cookies[:comment_uuid]
         @comment.destroy
         format.html { redirect_to task_path(@comment.task), notice: "コメントを削除しました。"}
-        format.turbo_stream
+        format.turbo_stream { head :no_content }
       else
         format.html { redirect_to task_path(@comment.task), alert: "このコメントは削除できません。"}
       end
