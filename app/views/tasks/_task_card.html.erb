@@ -18,7 +18,26 @@
     <%= button_to '削除', task_path(task), method: :delete, data: { turbo_confirm: "本当に削除しますか？"} %>
 
     <hr>
-    <%= render "comments/index", task: task %>
+    <!-- ↓↓↓ ここから “コメント一覧だけ” 折り畳み ↓↓↓ -->
+    <div
+      data-controller="collapsible"
+      data-collapsible-storage-key-value="task-<%= task.id %>-comments"
+      data-collapsible-open-value="true"
+      data-collapsible-show-text-value="コメントを表示"
+      data-collapsible-hide-text-value="コメントを隠す"
+      aria-expanded="true">
+
+      <button type="button"
+              data-action="click->collapsible#toggle"
+              aria-expanded="true">
+        <span data-collapsible-target="label">コメントを隠す</span>
+      </button>
+
+      <div data-collapsible-target="panel" aria-hidden="false">
+        <%= render "comments/index", task: task %>
+      </div>
+    </div>
+    <!-- ↑↑↑ コメント折り畳み ここまで ↑↑↑ -->
 
     <hr>
     <h4>コメント投稿</h4>
