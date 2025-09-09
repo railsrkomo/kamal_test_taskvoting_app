@@ -21,7 +21,7 @@ class TasksController < ApplicationController
     respond_to do |format|
       if @task.save
         format.html { redirect_to @task, notice: "Task was successfully created." }
-        format.turbo_stream
+        format.turbo_stream { head :no_content }
       else
         format.html { render :new, status: :unprocessable_entity }
       end
@@ -32,7 +32,7 @@ class TasksController < ApplicationController
     respond_to do |format|
       if @task.update(task_params)
         format.html { redirect_to @task, notice: "Task was successfully updated.", status: :see_other }
-        format.turbo_stream
+        format.turbo_stream { head :no_content }
       else
         format.html { render :edit, status: :unprocessable_entity }
       end
@@ -44,11 +44,11 @@ class TasksController < ApplicationController
       if @task.comments.exists? || @task.votes.exists?
         @task.update(archived: true)
         format.html { redirect_to tasks_path, notice: "タスクをアーカイブしました。"}
-        format.turbo_stream
+        format.turbo_stream { head :no_content }
       else
         @task.destroy
         format.html { redirect_to tasks_path, notice: "タスクを削除しました。"}
-        format.turbo_stream
+        format.turbo_stream { head :no_content }
       end
     end
   end

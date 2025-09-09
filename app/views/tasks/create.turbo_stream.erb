@@ -1,6 +1,0 @@
-<%= turbo_stream.append dom_id(@task.column, :tasks),
-      partial: "tasks/task_row", locals: { task: @task } %>
-
-<%= turbo_stream.replace dom_id(@task.column, :new_task),
- partial: "tasks/new_button", locals: {column: @task.column} %>
-

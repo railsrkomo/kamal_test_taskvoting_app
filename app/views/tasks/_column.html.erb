@@ -2,6 +2,8 @@
     <h2><%= column.name %></h2>
 
     <%= render "new_button", column: column %>
+    <%= turbo_stream_from [column, :new_task] %>
+    <%= turbo_stream_from [column, :show_task] %>
 
     <% active_tasks = column.tasks.where(archived: false).order(:position) %>
       <ul id="<%= dom_id(column, :tasks) %>">

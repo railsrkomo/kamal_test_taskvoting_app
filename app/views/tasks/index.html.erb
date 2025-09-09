@@ -2,6 +2,7 @@
 
   <div class="columns">
     <% @columns.each do |column| %>
+      <%= turbo_stream_from [column, :task]  %>
       <%= render "column", column: column %>
     <% end %>
   </div>
