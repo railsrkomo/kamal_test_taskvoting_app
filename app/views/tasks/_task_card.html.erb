@@ -1,10 +1,17 @@
 <%= turbo_frame_tag dom_id(task, :show) do %>
-  <div id="<%= dom_id task %>"  class="task-card">
+  <div id="<%= dom_id task %>" class="task-card" data-controller="toggle">
 
     <%= turbo_stream_from [task, :comment] %>
     <%= turbo_stream_from [task, :vote] %>   
 
     <%= render "task", task: task %><br>
+
+    <!-- 表示切替 -->
+    <%= link_to "閉じる",
+            show_line_task_path(task),
+            data: { turbo_frame: dom_id(task, :show) } %>
+
+
     <%= turbo_frame_tag dom_id(task, :edit) do %>
       <%= link_to '編集', edit_task_path(task) %>
     <% end %>
@@ -22,5 +29,6 @@
     <h4>投票する</h4>
     <div id="<%= dom_id(task, :votes_alert) %>"></div>
     <%= render "votes/form", task: task %>
+
   </div>
 <% end %>

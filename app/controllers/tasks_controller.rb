@@ -1,5 +1,5 @@
 class TasksController < ApplicationController
-  before_action :set_task, only: %i[ show edit update destroy ]
+  before_action :set_task, only: %i[ show edit update destroy  show_line ]
 
   def index
     @columns = Column.includes(:tasks).order(:id)
@@ -7,6 +7,10 @@ class TasksController < ApplicationController
 
   def show
   end
+
+  def show_line
+    render partial: "tasks/task_row", locals: { task: @task }
+  end  
 
   def new
     @task = Task.new(column_id: params[:task][:column_id])
