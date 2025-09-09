@@ -1,5 +1,5 @@
 class ColumnsController < ApplicationController
-  before_action :set_column, only: %i[ show edit update destroy ]
+  before_action :set_column, only: %i[ show edit update destroy reorder ]
 
   def index
     @columns = Column.all
@@ -43,6 +43,26 @@ class ColumnsController < ApplicationController
     respond_to do |format|
       format.html { redirect_to columns_path, notice: "Column was successfully destroyed.", status: :see_other }
     end
+  end
+
+  def reorder
+    ordered_ids = Array(params[:ordered_ids]).map(&:to_i)
+
+    ActiveRecord::Base.transaction do
+      ordered_ids.each_with_index do |task_id, idx|
+        Task.where(id: task_id, column_id: @column.id).update_all(position: idx + 1)
+      end
+    end
+
+    # ULの内側だけ更新（data-controller 等は維持）
+    Turbo::StreamsChannel.broadcast_update_to(
+      [@column, :task],
+      target: view_context.dom_id(@column, :tasks),
+      partial: "tasks/tasks_ul",
+      locals: { column: @column }
+    )
+
+    head :no_content
   end
 
   private

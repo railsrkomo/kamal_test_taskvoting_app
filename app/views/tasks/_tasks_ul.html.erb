@@ -1,0 +1,4 @@
+<% active_tasks = column.tasks.where(archived: false).order(:position) %>
+<% active_tasks.each do |task| %>
+  <%= render "tasks/task_row", task: task %>
+<% end %>

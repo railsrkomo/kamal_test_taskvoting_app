@@ -4,6 +4,8 @@
     data-task-drag-column-id-value="<%= task.column_id %>"
     data-action="dragstart->task-drag#start dragend->task-drag#end"
     draggable="true">
+
+    <span class="sort-handle" data-sortable-handle draggable="false" aria-label="並び替え">↕</span>
     <strong><%= task.title %></strong> - <%= task.assignee %>（締切: <%= task.due_date %>）<br>
     内容: <%= task.description %>
   </li>

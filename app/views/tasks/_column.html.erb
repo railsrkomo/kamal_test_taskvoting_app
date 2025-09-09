@@ -9,9 +9,11 @@
     <%= turbo_stream_from [column, :show_task] %>
 
     <% active_tasks = column.tasks.where(archived: false).order(:position) %>
-      <ul id="<%= dom_id(column, :tasks) %>">
-        <% active_tasks.each do |task| %>
-          <%= render "task_row", task: task %>
-        <% end %>
-      </ul>
+    <ul
+      id="<%= dom_id(column, :tasks) %>"
+      data-controller="sortable-list"
+      data-sortable-list-column-id-value="<%= column.id %>"
+      data-sortable-list-reorder-url-value="<%= reorder_column_path(column) %>">
+      <%= render "tasks/tasks_ul", column: column %>
+    </ul>
   </div>
