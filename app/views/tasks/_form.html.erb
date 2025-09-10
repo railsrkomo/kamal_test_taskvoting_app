@@ -31,6 +31,11 @@
     <%= form.date_field :due_date %>
   </div>
 
+  <div class="field">
+    <%= form.label :vote_deadline, "投票締切日時" %>
+    <%= form.datetime_local_field :vote_deadline, value: @task.vote_deadline, class: "form-control" %>
+  </div>
+
   <%= form.hidden_field :column_id, value: task.column_id %>
 
   <div>

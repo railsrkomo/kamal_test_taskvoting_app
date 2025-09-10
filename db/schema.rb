@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_07_092909) do
+ActiveRecord::Schema[8.0].define(version: 2025_09_10_083920) do
   create_table "columns", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
@@ -37,6 +37,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_07_092909) do
     t.boolean "archived", default: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "vote_deadline"
     t.index ["column_id"], name: "index_tasks_on_column_id"
   end
 

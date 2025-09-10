@@ -11,4 +11,10 @@ class Vote < ApplicationRecord
       locals: { task: self.task }
     )
   }
+
+  def vote_deadline_not_expired
+    if task.vote_deadline.present? && task.vote_deadline.past?
+      errors.add(:base, "投票期限が過ぎています")
+    end
+  end
 end

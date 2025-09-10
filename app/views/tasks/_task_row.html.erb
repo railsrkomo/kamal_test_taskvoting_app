@@ -1,4 +1,12 @@
 <%= turbo_frame_tag dom_id(task, :show) do %>
   <%= render "tasks/task", task: task %>
   <%= link_to '表示', task_path(task) %>
+
+  <% if task.vote_deadline.present? %>
+    <div class="vote-deadline-badge" data-controller="countdown"
+        data-countdown-deadline-value="<%= task.vote_deadline.iso8601 %>">
+      締切まで: <span data-countdown-target="time"></span>
+    </div>
+  <% end %>
+
 <% end %>

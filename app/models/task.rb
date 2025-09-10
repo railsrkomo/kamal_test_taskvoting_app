@@ -56,4 +56,12 @@ class Task < ApplicationRecord
       target: dom_id(self, :show)
     )
   }
+
+  # def vote_open?
+  #   vote_deadline.nil? || vote_deadline.future?
+  # end
+
+  # def vote_remaining_seconds
+  #   vote_deadline ? [vote_deadline - Time.current, 0].max.to_i : nil
+  # end
 end
