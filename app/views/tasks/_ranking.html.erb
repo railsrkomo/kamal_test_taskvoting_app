@@ -1,0 +1,8 @@
+<h2>投票ランキング</h2>
+<ol id="task-ranking">
+  <% Task.where(archived: false).includes(:votes).sort_by { |t| -t.votes.count }.each do |task| %>
+    <li>
+      <strong><%= task.title %></strong> - <%= task.votes.count %>票
+    </li>
+  <% end %>
+</ol>

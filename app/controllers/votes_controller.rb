@@ -11,6 +11,11 @@ class VotesController < ApplicationController
         if @vote.save
           format.html { redirect_to task_path(@vote.task), notice: "投票が完了しました。"}
           format.turbo_stream { head :no_content }
+          Turbo::StreamsChannel.broadcast_update_to(
+              "task_ranking",
+              target: "task-ranking",
+              partial: "tasks/ranking"
+          )
         else
           format.html { redirect_to task_path(@vote.task), alert: "投票に失敗しました。"}
         end
