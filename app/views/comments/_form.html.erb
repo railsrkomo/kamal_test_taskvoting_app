@@ -1,12 +1,22 @@
-  <%= form_with(model: Comment.new) do |form| %>
-    <%= form.hidden_field :task_id, value: task.id %>
-    <%= form.hidden_field :uuid, value: cookies[:comment_uuid] %>
+<%= form_with(model: Comment.new, class: "form") do |form| %>
+  <%= form.hidden_field :task_id, value: task.id %>
+  <%= form.hidden_field :uuid, value: cookies[:comment_uuid] %>
 
-    <%= form.label :user_name, "投稿者名（任意）" %><br>
-    <%= form.text_field :user_name %><br>
+  <div class="section">
+    <div class="inline-2-md">
+      <div class="field">
+        <%= form.label :user_name, "投稿者名（任意）", class: "label-xs" %>
+        <%= form.text_field :user_name, class: "input-sm" %>
+      </div>
 
-    <%= form.label :content, "コメント内容" %><br>
-    <%= form.text_area :content %><br>
+      <div class="field md:col-span-1">
+        <%= form.label :content, "内容", class: "label-xs" %>
+        <%= form.text_area :content, class: "textarea-sm" %>
+      </div>
+    </div>
+  </div>
 
-    <%= form.submit "投稿" %>
-  <% end %>
+  <div class="form-footer">
+    <%= form.submit "投稿", class: "btn btn-primary" %>
+  </div>
+<% end %>

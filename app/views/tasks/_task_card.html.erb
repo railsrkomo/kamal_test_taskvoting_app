@@ -2,52 +2,60 @@
   <div id="<%= dom_id task %>" class="task-card" data-controller="toggle">
 
     <%= turbo_stream_from [task, :comment] %>
-    <%= turbo_stream_from [task, :vote] %>   
+    <%= turbo_stream_from [task, :vote] %>
 
-    <%= render "task", task: task %><br>
+    <div class="card-body space-y-4">
+      <%= render "task", task: task %><br>
 
-    <!-- 表示切替 -->
-    <%= link_to "閉じる",
-            show_line_task_path(task),
-            data: { turbo_frame: dom_id(task, :show) } %>
+      <div class="flex items-center gap-2">
+        <!-- 表示切替 -->
+        <%= link_to "閉じる",
+          show_line_task_path(task),
+          data: { turbo_frame: dom_id(task, :show) }, class: "btn btn-secondary" %>
 
+        <%= turbo_frame_tag dom_id(task, :edit) do %>
+          <%= link_to '編集', edit_task_path(task), class: "btn btn-secondary" %>
+        <% end %>
 
-    <%= turbo_frame_tag dom_id(task, :edit) do %>
-      <%= link_to '編集', edit_task_path(task) %>
-    <% end %>
-    <%= button_to '削除', task_path(task), method: :delete, data: { turbo_confirm: "本当に削除しますか？"} %>
+        <%= button_to '削除', task_path(task), method: :delete,
+          data: { turbo_confirm: "本当に削除しますか？" }, class: "btn btn-danger" %>
+      </div>
 
-    <hr>
-    <!-- ↓↓↓ ここから “コメント一覧だけ” 折り畳み ↓↓↓ -->
-    <div
-      data-controller="collapsible"
-      data-collapsible-storage-key-value="task-<%= task.id %>-comments"
-      data-collapsible-open-value="true"
-      data-collapsible-show-text-value="コメントを表示"
-      data-collapsible-hide-text-value="コメントを隠す"
-      aria-expanded="true">
+      <div class="border-t border-slate-200 pt-4">
+        <hr>
+        <div
+          data-controller="collapsible"
+          data-collapsible-storage-key-value="task-<%= task.id %>-comments"
+          data-collapsible-open-value="true"
+          data-collapsible-show-text-value="コメントを表示"
+          data-collapsible-hide-text-value="コメントを隠す"
+          aria-expanded="true">
 
-      <button type="button"
-              data-action="click->collapsible#toggle"
-              aria-expanded="true">
-        <span data-collapsible-target="label">コメントを隠す</span>
-      </button>
+          <button type="button"
+                  data-action="click->collapsible#toggle"
+                  aria-expanded="true"
+                  class="btn btn-ghost">
+            <span data-collapsible-target="label">コメントを隠す</span>
+          </button>
 
-      <div data-collapsible-target="panel" aria-hidden="false">
-        <%= render "comments/index", task: task %>
+          <div data-collapsible-target="panel" aria-hidden="false" class="mt-2">
+            <%= render "comments/index", task: task %>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-200 pt-4">
+        <h4 class="text-sm font-semibold text-slate-700 mb-2">コメント投稿</h4>
+        <%= render "comments/form", task: task %>
+      </div>
+
+      <div class="border-t border-slate-200 pt-4">
+        <hr>
+        <%= render "votes/index", task: task %>
+        <h4 class="text-sm font-semibold text-slate-700 mb-2">投票</h4>
+        <div id="<%= dom_id(task, :votes_alert) %>"></div>
+        <%= render "votes/form", task: task %>
       </div>
     </div>
-    <!-- ↑↑↑ コメント折り畳み ここまで ↑↑↑ -->
-
-    <hr>
-    <h4>コメント投稿</h4>
-    <%= render "comments/form", task: task %>
-
-    <hr>
-    <%= render "votes/index", task: task %>
-    <h4>投票する</h4>
-    <div id="<%= dom_id(task, :votes_alert) %>"></div>
-    <%= render "votes/form", task: task %>
-
   </div>
 <% end %>

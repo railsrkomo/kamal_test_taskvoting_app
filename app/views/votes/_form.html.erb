@@ -1,12 +1,27 @@
-  <%= form_with(model: Vote.new, url: votes_path) do |form| %>
-    <%= form.hidden_field :task_id, value: task.id %>
-    <%= form.hidden_field :device_id, value: cookies[:device_id] %>
+<%= form_with(model: Vote.new, url: votes_path, class: "form") do |form| %>
+  <%= form.hidden_field :task_id, value: task.id %>
+  <%= form.hidden_field :device_id, value: cookies[:device_id] %>
 
-    <%= form.label :user_name, "投稿者名（任意）" %><br>
-    <%= form.text_field :user_name %><br>
+  <div class="section">
+    <div class="field">
+      <%= form.label :user_name, "投票者名（任意）", class: "label-xs" %>
+      <%= form.text_field :user_name, class: "input-sm" %>
+    </div>
 
-    <%= form.label :value, "評価（1〜5）" %><br>
-    <%= form.number_field :value, in: 1..5, value: 1 %><br>
+    <div class="field">
+      <span class="label">評価（1〜5）</span>
+      <div class="rating">
+        <% (1..5).each do |n| %>
+          <% id = "vote_value_#{n}" %>
+          <%= form.radio_button :value, n, id: id %>
+          <%= label_tag id, "★" %>
+        <% end %>
+      </div>
+      <p class="hint">左から選ぶと、その数だけ星が塗られます（5が最高）。</p>
+    </div>
+  </div>
 
-    <%= form.submit "投票する" %>
-  <% end %>
+  <div class="form-footer">
+    <%= form.submit "投票する", class: "btn btn-primary" %>
+  </div>
+<% end %>

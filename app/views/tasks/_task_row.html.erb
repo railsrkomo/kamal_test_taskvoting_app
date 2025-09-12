@@ -1,4 +1,4 @@
-<%= turbo_frame_tag dom_id(task, :show) do %>
+<%= turbo_frame_tag dom_id(task, :show), class: "task-item" do %>
   <%= render "tasks/task", task: task %>
   <%= link_to '表示', task_path(task) %>
 

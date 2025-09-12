@@ -1,9 +1,11 @@
   <h1>タスク一覧（進捗カラムごと）</h1>
 
   <%= turbo_stream_from "task_ranking" %>
-  <%= render "ranking" %>
+  <div class="mb-4">
+    <%= render "ranking" %>
+  </div>
 
-  <div class="columns">
+  <div class="columns flex gap-4 overflow-x-auto pb-4">
     <% @columns.each do |column| %>
       <%= turbo_stream_from [column, :task]  %>
       <%= render "column", column: column %>

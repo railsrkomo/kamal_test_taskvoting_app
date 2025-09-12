@@ -2,15 +2,18 @@
       data-controller="column-drop"
       data-column-drop-column-id-value="<%= column.id %>"
       data-action="dragenter->column-drop#allowDrop dragover->column-drop#allowDrop drop->column-drop#handleDrop">
-    <h2><%= column.name %></h2>
+    <div class="column-title flex items-center justify-between">
+      <h2><%= column.name %></h2>
 
-    <%= render "new_button", column: column %>
-    <%= turbo_stream_from [column, :new_task] %>
-    <%= turbo_stream_from [column, :show_task] %>
+      <%= render "new_button", column: column %>
+      <%= turbo_stream_from [column, :new_task] %>
+      <%= turbo_stream_from [column, :show_task] %>
+    </div>
 
     <% active_tasks = column.tasks.where(archived: false).order(:position) %>
     <ul
       id="<%= dom_id(column, :tasks) %>"
+      class="tasks-stack"
       data-controller="sortable-list"
       data-sortable-list-column-id-value="<%= column.id %>"
       data-sortable-list-reorder-url-value="<%= reorder_column_path(column) %>">

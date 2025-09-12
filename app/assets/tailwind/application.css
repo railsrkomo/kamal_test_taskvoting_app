@@ -1,1 +1,80 @@
 @import "tailwindcss";
+
+@layer components {
+  /* 基底: ボタン / アラート */
+  .btn { @apply inline-flex items-center justify-center rounded-xl px-3.5 py-2 text-sm font-semibold transition ring-1 ring-inset; }
+  .alert { @apply rounded-xl px-4 py-3 text-sm; }
+
+  /* バリエーション */
+  .btn-primary   { @apply bg-sky-600 text-white ring-sky-600 hover:bg-sky-700 active:bg-sky-800 disabled:opacity-50; }
+  .btn-secondary { @apply bg-white text-slate-700 ring-slate-300 hover:bg-slate-50; }
+  .btn-danger    { @apply bg-rose-600 text-white ring-rose-600 hover:bg-rose-700; }
+  .btn-ghost     { @apply bg-transparent text-slate-600 ring-transparent hover:bg-slate-100; }
+
+  .alert-error { @apply bg-rose-50 text-rose-700 ring-1 ring-rose-200; }
+
+  /* カード */
+  .task-card   { @apply bg-white rounded-2xl shadow-sm ring-1 ring-slate-200; }
+  .card-header { @apply px-4 py-3 border-b border-slate-200; }
+  .card-body   { @apply p-4; }
+
+  /* カラム（リスト）パネル */
+  .column-panel { @apply bg-slate-50/70 rounded-2xl shadow-sm ring-1 ring-slate-200 w-80 shrink-0; }
+  .column-title { @apply text-sm font-semibold text-slate-700 tracking-wide px-4 pt-3 pb-2; }
+
+  /* 入力系（重複と曖昧さを解消：白地＋枠線を明示） */
+  .label    { @apply block text-sm font-medium text-slate-700 mb-1; }
+  .label-xs { @apply block text-xs font-medium text-slate-600; }
+
+  .input    { @apply block w-full rounded-xl border border-slate-300 bg-white focus:border-sky-400 focus:ring-sky-400/30 shadow-sm; }
+  .textarea { @apply block w-full rounded-xl border border-slate-300 bg-white focus:border-sky-400 focus:ring-sky-400/30 shadow-sm min-h-[120px]; }
+
+  .input-sm    { @apply block w-full rounded-lg  border border-slate-300 bg-white focus:border-sky-400 focus:ring-sky-400/30 shadow-sm px-3 py-2 text-sm; }
+  .textarea-sm { @apply block w-full rounded-lg  border border-slate-300 bg-white focus:border-sky-400 focus:ring-sky-400/30 shadow-sm px-3 py-2 text-sm min-h-[90px]; }
+
+  .input-invalid { @apply ring-rose-300 border-rose-300 focus:border-rose-400 focus:ring-rose-400/30; }
+
+  /* 文言・補助 */
+  .hint { @apply text-[11px] text-slate-500; }
+  .help { @apply text-[11px] text-slate-500; } /* 互換のため。将来的に .hint に統一 */
+
+  /* セクション基本 */
+  .form          { @apply space-y-4; }
+  .section       { @apply space-y-3; }
+  .section-title { @apply text-xs font-semibold text-slate-600 tracking-wide; }
+  .field         { @apply space-y-1; }
+  .error-box     { @apply rounded-xl bg-rose-50 text-rose-700 ring-1 ring-rose-200 p-3 text-sm; }
+  .error-text    { @apply text-[12px] text-rose-600 mt-1; }
+  .form-footer   { @apply pt-2 flex justify-end gap-2; }
+  .group-title   { @apply text-sm font-semibold text-slate-700 mb-1; }
+
+  /* 横並び（標準は 2列、必要なら md 以上で 2列にする派生クラスも用意） */
+  .inline-2      { @apply grid grid-cols-2 gap-3; }
+  .inline-3      { @apply grid grid-cols-3 gap-3; }
+  .inline-2-md   { @apply grid grid-cols-1 gap-3 md:grid-cols-2; } /* 画面幅が狭い時は1列、mdから2列 */
+
+  /* 並び用（タスク一覧） */
+  .tasks-stack { @apply space-y-3 px-3 pb-3; }
+  .tasks-stack > .task-item { @apply block; }
+  .tasks-stack > .task-item > * { @apply w-full bg-white rounded-xl shadow-sm ring-1 ring-slate-200 p-3; }
+  .tasks-stack > .task-item:hover > * { @apply shadow-md ring-slate-300; }
+
+  /* D&D 可視化 */
+  .droppable { @apply outline outline-2 outline-dashed outline-sky-300/60 rounded-xl; }
+  .dragging  { @apply opacity-70 ring-2 ring-sky-400; }
+
+  /* チップ（Slido風） */
+  .chip-group { @apply flex items-center gap-1.5; }
+  .chip       { @apply inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-sm ring-1 ring-slate-300 cursor-pointer select-none; }
+  .chip:hover { @apply ring-slate-400 bg-slate-50; }
+  .chip-peer  { @apply sr-only; }
+
+  /* Star Rating（JS不要・左から塗り / RTLテクニック） */
+  .rating { @apply flex items-center gap-1; direction: rtl; }
+  .rating > input { @apply sr-only; }
+  .rating > label { @apply cursor-pointer text-2xl text-slate-300; }
+  .rating > input:checked ~ label { @apply text-yellow-400; }
+  .rating > label:hover,
+  .rating > label:hover ~ label { @apply text-yellow-400; }
+
+}
