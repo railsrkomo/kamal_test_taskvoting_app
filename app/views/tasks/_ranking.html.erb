@@ -1,8 +1,100 @@
-<h2>投票ランキング</h2>
-<ol id="task-ranking">
-  <% Task.where(archived: false).includes(:votes).sort_by { |t| -t.votes.count }.each do |task| %>
-    <li>
-      <strong><%= task.title %></strong> - <%= task.votes.count %>票
-    </li>
-  <% end %>
-</ol>
+<div id="task-ranking" class="max-w-5xl mx-auto">
+  <% tasks = Task.where(archived: false).includes(:votes) %>
+
+  <% # 集計（件数ベース） %>
+  <% count_items = tasks.map { |t| { task: t, metric: vote_count_for(t) } } %>
+  <% count_ranked = rank_with_ties(count_items) %>
+  <% max_count = [count_items.map { _1[:metric] }.max || 1, 1].max %>
+
+  <% # 集計（平均スコア 0.00〜5.00） %>
+  <% avg_items = tasks.map { |t| { task: t, metric: vote_average_for(t) } } %>
+  <% avg_ranked = rank_with_ties(avg_items) %>
+
+  <div
+    data-controller="ranking-limit"
+    data-ranking-limit-storage-key-value="ranking/topN"
+    data-ranking-limit-min-value="3"
+    data-ranking-limit-max-value="10"
+    >
+
+    <!-- ヘッダ（スライダーは両リスト共通） -->
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg font-semibold text-slate-800">投票ランキング</h2>
+      <div class="flex items-center gap-2 text-sm text-slate-600">
+        <span>表示件数:</span>
+        <span class="font-semibold" data-ranking-limit-target="valueLabel"></span>
+        <input type="range"
+              data-ranking-limit-target="range"
+              data-action="input->ranking-limit#change"
+              class="w-36 accent-sky-600" />
+      </div>
+    </div>
+
+    <!-- 2カラム -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- 左：合計票数ランキング（同率あり） -->
+      <div class="ranking-container">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-base font-semibold text-slate-700">合計票数</h3>
+        </div>
+
+        <ol class="ranking-list" data-ranking-limit-target="list">
+          <% count_ranked.each_with_index do |row, idx| %>
+            <% task   = row[:task] %>
+            <% rank   = row[:rank] %>
+            <% count  = row[:metric] %>
+            <% pct    = ((count.to_f / max_count) * 100).round %>
+
+            <li class="ranking-item">
+              <div class="flex items-center justify-between mb-1">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-8 text-right text-sm font-semibold text-slate-500">
+                    <%= rank %><%= (idx > 0 && rank == count_ranked[idx-1][:rank]) ? "T" : "." %>
+                  </span>
+                  <span class="ranking-title truncate"><%= task.title %></span>
+                </div>
+                <span class="ranking-meta shrink-0"><%= count %>票</span>
+              </div>
+
+              <div class="ranking-bar">
+                <div class="ranking-bar-fill" style="width: <%= pct %>%"></div>
+              </div>
+            </li>
+          <% end %>
+        </ol>
+      </div>
+
+      <!-- 右：平均スコアランキング（同率あり） -->
+      <div class="ranking-container">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-base font-semibold text-slate-700">平均スコア（1〜5）</h3>
+        </div>
+
+        <ol class="ranking-list" data-ranking-limit-target="list">
+          <% avg_ranked.each_with_index do |row, idx| %>
+            <% task = row[:task] %>
+            <% rank = row[:rank] %>
+            <% avg  = row[:metric].round(2) %>
+            <% pct  = ((avg / 5.0) * 100).round %>
+
+            <li class="ranking-item">
+              <div class="flex items-center justify-between mb-1">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-8 text-right text-sm font-semibold text-slate-500">
+                    <%= rank %><%= (idx > 0 && rank == avg_ranked[idx-1][:rank]) ? "T" : "." %>
+                  </span>
+                  <span class="ranking-title truncate"><%= task.title %></span>
+                </div>
+                <span class="ranking-meta shrink-0"><%= avg %> 点</span>
+              </div>
+
+              <div class="ranking-bar">
+                <div class="ranking-bar-fill" style="width: <%= pct %>%"></div>
+              </div>
+            </li>
+          <% end %>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>

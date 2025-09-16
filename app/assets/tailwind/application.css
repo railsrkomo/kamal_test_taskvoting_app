@@ -77,4 +77,17 @@
   .rating > label:hover,
   .rating > label:hover ~ label { @apply text-yellow-400; }
 
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset; }
+  .badge-gray  { @apply bg-slate-50  text-slate-700  ring-slate-200; }
+  .badge-sky   { @apply bg-sky-50    text-sky-700    ring-sky-200; }
+  .badge-amber { @apply bg-amber-50  text-amber-700  ring-amber-200; }
+  .badge-rose  { @apply bg-rose-50   text-rose-700   ring-rose-200; }
+
+  .ranking-container { @apply max-w-xl mx-auto; }
+  .ranking-list { @apply space-y-2; }
+  .ranking-item { @apply bg-white rounded-xl shadow-sm ring-1 ring-slate-200 p-3; }
+  .ranking-title { @apply text-sm font-medium text-slate-700; }
+  .ranking-bar { @apply h-2 rounded-full bg-slate-200 overflow-hidden; }
+  .ranking-bar-fill { @apply h-full bg-sky-500 transition-all duration-500; }
+  .ranking-meta { @apply text-xs text-slate-500; }
 }

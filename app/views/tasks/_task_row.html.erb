@@ -3,9 +3,18 @@
   <%= link_to '表示', task_path(task) %>
 
   <% if task.vote_deadline.present? %>
-    <div class="vote-deadline-badge" data-controller="countdown"
-        data-countdown-deadline-value="<%= task.vote_deadline.iso8601 %>">
-      締切まで: <span data-countdown-target="time"></span>
+    <% status, label = vote_deadline_status(task) %>
+    <div class="flex items-center gap-2 mt-2"
+      data-controller="countdown"
+      data-countdown-deadline-value="<%= task.vote_deadline.iso8601 %>">
+
+      <!-- バッジ -->
+      <span class="<%= vote_badge_class(status) %>"><%= label %></span>
+
+      <!-- 絶対時刻＋残り時間 -->
+      <span class="text-xs text-slate-500">
+        締切: <%= vote_deadline_abs(task) %>（<span data-countdown-target="time"></span>）
+      </span>
     </div>
   <% end %>
 
